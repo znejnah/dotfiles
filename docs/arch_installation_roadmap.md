@@ -1,6 +1,6 @@
 # Roadmap: Arch Linux Installation (Hyprland / Wayland)
 
-This guide outlines the installation of a pure Arch Linux base with a keyboard-driven tiling window manager (**Hyprland**), built around minimal dependencies and the **Royal Sheikah** visual identity for development and daily productivity.
+This guide outlines the installation of a pure Arch Linux base with a keyboard-driven tiling window manager (**Hyprland**), built around minimal dependencies and the **Vice City / Leonida** visual identity for development and daily productivity.
 
 ## 0. System Summary
 
@@ -8,7 +8,7 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
 - **GPU:** NVIDIA RTX 5070 (`nvidia-open` drivers + 32/64-bit Vulkan)
 - **Audio:** PipeWire (`pipewire-pulse`, `pipewire-jack`, `wireplumber`, `wiremix`)
 - **Compositor:** Hyprland (Wayland), configured in Lua (`hyprland.lua`)
-- **Core Stack:** Kitty (Terminal), Fuzzel (Launcher & dmenu), Waybar (Status Bar), Yazi (File Manager), Zathura (PDF Viewer), Satty + Grim + Slurp (Screenshots), Cliphist (Clipboard History), Bluetui (Bluetooth TUI), Hyprpolkitagent (Authentication), Wiremix (Audio TUI), Zed (Editor), Hurl + websocat + grpcurl + oha (API & Load Testing CLI).
+- **Core Stack:** Kitty (Terminal), Fuzzel (Launcher & dmenu), Waybar (Status Bar), Hyprlock + Hypridle (Screen Lock & Idle Management), Yazi (File Manager), Zathura (PDF Viewer), Satty + Grim + Slurp (Screenshots), Cliphist (Clipboard History), Bluetui (Bluetooth TUI), Hyprpolkitagent (Authentication), Wiremix (Audio TUI), Zed (Editor), Hurl + websocat + grpcurl + oha (API & Load Testing CLI).
 
 > **Laptop-Specific Adjustments:**
 >
@@ -142,6 +142,20 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
 
 ## Phase 4: Graphical Stack and Minimalist Tooling (From TTY)
 
+### Fast Package Restore (Recommended on Reinstall)
+
+Once `git` and `base-devel` are installed and `~/dotfiles` is cloned, you can skip the manual package lists below and restore the entire native and AUR stack in two commands:
+
+```bash
+# Official repositories
+sudo pacman -S --needed - < ~/dotfiles/packages/arch-native.txt
+
+# AUR packages (requires yay-bin bootstrapped first — see Step 7)
+yay -S --needed - < ~/dotfiles/packages/arch-aur.txt
+```
+
+### Manual Step-by-Step Breakdown
+
 1. **Audio & Build Essentials:**
 
    ```bash
@@ -155,10 +169,10 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
    fc-cache -fv
    ```
 
-3. **Hyprland Desktop & Wayland Utilities:**
+3. **Hyprland Desktop, Lock & Wayland Utilities:**
 
    ```bash
-   sudo pacman -S hyprland hyprpaper kitty waybar fuzzel hyprpolkitagent xdg-desktop-portal-hyprland xdg-utils dunst libnotify
+   sudo pacman -S hyprland hyprpaper hyprlock hypridle kitty waybar fuzzel hyprpolkitagent xdg-desktop-portal-hyprland xdg-utils dunst libnotify
    ```
 
 4. **Screenshots, Clipboard & Bluetooth (Official Repos Only):**
@@ -205,7 +219,8 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
      fileManager = "kitty -e yazi",
      menu        = "fuzzel",
      bluetooth   = "kitty --class bluetooth-tui -e bluetui",
-     audio       = "kitty --class audio-tui -e wiremix"
+     audio       = "kitty --class audio-tui -e wiremix",
+     lock        = "loginctl lock-session"
      ```
 
    - **NVIDIA Environment (`config/environment.lua`):**
@@ -223,7 +238,9 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
      ```lua
      hl.on("hyprland.start", function()
          hl.exec_cmd("waybar & hyprpaper")
+         hl.exec_cmd("systemctl --user import-environment WAYLAND_DISPLAY XDG_CURRENT_DESKTOP HYPRLAND_INSTANCE_SIGNATURE")
          hl.exec_cmd("systemctl --user start hyprpolkitagent")
+         hl.exec_cmd("hypridle")
          hl.exec_cmd("wl-paste --type text --watch cliphist store")
          hl.exec_cmd("wl-paste --type image --watch cliphist store")
      end)
@@ -237,9 +254,9 @@ This guide outlines the installation of a pure Arch Linux base with a keyboard-d
 
 ---
 
-## Phase 6: Dotfiles Deployment (Royal Sheikah)
+## Phase 6: Dotfiles Deployment & Package Automation (Vice City / Leonida)
 
-Once inside Hyprland, deploy the **Royal Sheikah** configurations across all modules:
+Once inside Hyprland, deploy the **Vice City / Leonida** configurations across all Linux modules:
 
 1. **Clone the repository:**
 
@@ -255,11 +272,29 @@ Once inside Hyprland, deploy the **Royal Sheikah** configurations across all mod
    echo "NoDisplay=true" >> ~/.local/share/applications/org.pwmt.zathura.desktop
    ```
 
-3. **Symlink all packages with GNU Stow:**
+3. **Symlink all Arch Linux packages with GNU Stow:**
 
    ```bash
    cd ~/dotfiles
-   stow */
+   stow -Rt ~ aliases bash bottom desktop-entries dunst fastfetch fuzzel hypr imv kitty satty starship waybar yazi zathura zed
+   ```
+
+4. **Enable Automatic Package List Export (`pacman` hook):**
+
+   Create `/etc/pacman.d/hooks/99-export-pkglist.hook` (replace `<username>` with your Arch username) so every `pacman`/`yay` transaction keeps `~/dotfiles/packages/` in sync:
+
+   ```ini
+   [Trigger]
+   Operation = Install
+   Operation = Upgrade
+   Operation = Remove
+   Type = Package
+   Target = *
+
+   [Action]
+   Description = Exporting native and AUR package lists to ~/dotfiles/packages...
+   When = PostTransaction
+   Exec = /usr/bin/runuser -u <username> -- /bin/sh -c '/usr/bin/pacman -Qqen > /home/<username>/dotfiles/packages/arch-native.txt && /usr/bin/pacman -Qqem > /home/<username>/dotfiles/packages/arch-aur.txt'
    ```
 
 ---
