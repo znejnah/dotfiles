@@ -1,0 +1,180 @@
+# ==============================================================================
+# MINIMALIST — YAZI THEME (MONOCHROME CARBON & MUTED SEMANTICS)
+# ==============================================================================
+
+# : Manager {{{
+
+[mgr]
+cwd = { fg = "#f5f5f5", bold = true }
+
+# Find
+find_keyword  = { fg = "#c7ab7a", bold = true, italic = true, underline = true }
+find_position = { fg = "#879cb8", bg = "reset", bold = true, italic = true }
+
+# Symlink
+symlink_target = { italic = true, fg = "#8e8e8e" }
+
+# Marker
+marker_copied   = { fg = "#88ab92", bg = "#88ab92" }
+marker_cut      = { fg = "#c97a7e", bg = "#c97a7e" }
+marker_marked   = { fg = "#879cb8", bg = "#879cb8" }
+marker_selected = { fg = "#e5e5e5", bg = "#e5e5e5" }
+
+# Count badges
+count_copied   = { fg = "#121212", bg = "#88ab92" }
+count_cut      = { fg = "#121212", bg = "#c97a7e" }
+count_selected = { fg = "#121212", bg = "#e5e5e5" }
+
+# Border
+border_symbol = "│"
+border_style  = { fg = "#262626" }
+
+# Syntax highlighting disabled (relies on terminal theme)
+syntect_theme = ""
+
+# : }}}
+
+# : Tabs {{{
+
+[tabs]
+active   = { fg = "#121212", bg = "#e5e5e5", bold = true }
+inactive = { fg = "#8e8e8e", bg = "#121212" }
+
+sep_inner = { open = "", close = "" }
+sep_outer = { open = "", close = "" }
+
+# : }}}
+
+# : Mode {{{
+
+[mode]
+normal_main = { fg = "#121212", bg = "#e5e5e5", bold = true }
+normal_alt  = { fg = "#d4d4d4", bg = "#1f1f1f" }
+
+select_main = { fg = "#121212", bg = "#879cb8", bold = true }
+select_alt  = { fg = "#879cb8", bg = "#1f1f1f" }
+
+unset_main  = { fg = "#121212", bg = "#c7ab7a", bold = true }
+unset_alt   = { fg = "#c7ab7a", bg = "#1f1f1f" }
+
+# : }}}
+
+# : Indicator of hovered file {{{
+
+[indicator]
+parent  = { reversed = true }
+current = { reversed = true }
+preview = { underline = true }
+padding = { open = "", close = "" }
+
+# : }}}
+
+# : Status bar {{{
+
+[status]
+overall   = { fg = "#8e8e8e" }
+sep_left  = { open = "", close = "" }
+sep_right = { open = "", close = "" }
+
+# Permissions
+perm_sep   = { fg = "#525252" }
+perm_type  = { fg = "#879cb8" }
+perm_read  = { fg = "#c7ab7a" }
+perm_write = { fg = "#c97a7e" }
+perm_exec  = { fg = "#88ab92" }
+
+# Progress
+progress_label  = { fg = "#121212", bold = true }
+progress_normal = { fg = "#e5e5e5", bg = "#262626" }
+progress_error  = { fg = "#c97a7e", bg = "#262626" }
+
+# : }}}
+
+# : Pick / Input / Tasks / Which {{{
+
+[pick]
+border   = { fg = "#525252" }
+active   = { fg = "#f5f5f5", bold = true }
+inactive = { fg = "#8e8e8e" }
+
+[input]
+border   = { fg = "#525252" }
+title    = { fg = "#e5e5e5" }
+value    = { fg = "#d4d4d4" }
+selected = { reversed = true }
+
+[cmp]
+border = { fg = "#525252" }
+
+[tasks]
+border  = { fg = "#525252" }
+title   = { fg = "#e5e5e5" }
+hovered = { fg = "#f5f5f5", underline = true }
+
+[which]
+mask            = { bg = "#121212" }
+cand            = { fg = "#88ab92" }
+rest            = { fg = "#8e8e8e" }
+desc            = { fg = "#e5e5e5" }
+separator       = "  "
+separator_style = { fg = "#525252" }
+
+[help]
+on      = { fg = "#88ab92" }
+run     = { fg = "#879cb8" }
+hovered = { reversed = true, bold = true }
+footer  = { fg = "#121212", bg = "#e5e5e5" }
+
+[notify]
+title_info  = { fg = "#879cb8" }
+title_warn  = { fg = "#c7ab7a" }
+title_error = { fg = "#c97a7e" }
+
+# : }}}
+
+# : File-specific styles {{{
+
+[filetype]
+rules = [
+  # Hidden files and folders in Muted Gray
+  { url = ".*/", fg = "#666666" },
+  { url = ".*",  fg = "#666666" },
+
+  # Directories in Crisp Off-White
+  { url = "*/",  fg = "#e5e5e5", bold = true },
+
+  # Media in Muted Slate
+  { mime = "image/*",         fg = "#879cb8" },
+  { mime = "{audio,video}/*", fg = "#879cb8" },
+
+  # Archives in Muted Rose
+  { mime = "application/{zip,rar,7z*,tar,gzip,xz,zstd,bzip*,lzma,compress,archive,cpio,arj,xar,ms-cab*}", fg = "#c97a7e" },
+
+  # Documents in Soft Neutral
+  { mime = "application/{doc,pdf,rtf}", fg = "#d4d4d4" },
+
+  # Special and executable files
+  { url = "*", is = "orphan", bg = "#c97a7e", fg = "#121212" },
+  { url = "*", is = "exec",   fg = "#88ab92" },
+
+  # Fallback for regular files
+  { url = "*", fg = "#d4d4d4" },
+]
+
+# : }}}
+
+# : Icons {{{
+
+[icon]
+conds = [
+  # Hidden files and folders
+  { if = "hidden & dir", text = "", fg = "#666666" },
+  { if = "hidden",       text = "", fg = "#666666" },
+
+  # Standard directories & files
+  { if = "dir & hovered", text = "", fg = "#f5f5f5" },
+  { if = "dir",           text = "", fg = "#e5e5e5" },
+  { if = "!dir",          text = "", fg = "#d4d4d4" },
+]
+
+# : }}}

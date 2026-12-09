@@ -1,0 +1,108 @@
+[flags]
+rate = "1000ms"
+default_time_value = "60s"
+time_delta = "15s"
+hide_time = false
+hide_table_gap = true
+dot_marker = false
+temperature_type = "c"
+mem_as_value = true
+enable_gpu_memory = true
+
+[processes]
+default_tree = false
+default_grouped = true
+case_sensitive = false
+whole_word = false
+regex = false
+
+[memory]
+cache_memory = false
+
+# --- Row 1: CPU & Memory / VRAM (30%) ---
+[[row]]
+  ratio = 30
+  [[row.child]]
+    ratio = 55
+    type = "cpu"
+  [[row.child]]
+    ratio = 45
+    type = "mem"
+
+# --- Row 2: Network, Temperatures & Disks (35%) ---
+[[row]]
+  ratio = 35
+  [[row.child]]
+    ratio = 45
+    type = "network"
+  [[row.child]]
+    ratio = 55
+    [[row.child.child]]
+      ratio = 50
+      type = "temp"
+    [[row.child.child]]
+      ratio = 50
+      type = "disk"
+
+# --- Row 3: Full-width Processes (35%) ---
+[[row]]
+  ratio = 35
+  [[row.child]]
+    type = "proc"
+    default = true
+
+# ==============================================================================
+# MINIMALIST PALETTE
+# ==============================================================================
+[styles]
+  [styles.cpu]
+    all_entry_color = "#e5e5e5"
+    avg_entry_color = "#c7ab7a"
+    cpu_core_colors = [
+      "#879cb8",
+      "#88ab92",
+      "#c7ab7a",
+      "#7fa8ad",
+      "#a88eb8",
+      "#c97a7e",
+      "#a3a3a3",
+      "#d4d4d4"
+    ]
+
+  [styles.memory]
+    ram_color = "#879cb8"
+    cache_color = "#666666"
+    swap_color = "#c7ab7a"
+    arc_color = "#88ab92"
+    gpu_colors = [
+      "#88ab92",
+      "#7fa8ad",
+      "#a88eb8",
+      "#c7ab7a"
+    ]
+
+  [styles.network]
+    rx_color = "#88ab92"
+    tx_color = "#879cb8"
+    rx_total_color = "#a1c2aa"
+    tx_total_color = "#a2b5cf"
+
+  [styles.battery]
+    high_battery_color = "#88ab92"
+    medium_battery_color = "#c7ab7a"
+    low_battery_color = "#c97a7e"
+
+  [styles.tables]
+    headers = { color = "#f5f5f5", bold = true }
+
+  [styles.graphs]
+    graph_color = "#737373"
+    legend_text = { color = "#d4d4d4" }
+
+  [styles.widgets]
+    border_color = "#262626"
+    selected_border_color = "#737373"
+    widget_title = { color = "#e5e5e5", bold = true }
+    text = { color = "#d4d4d4" }
+    selected_text = { color = "#121212", bg_color = "#d4d4d4", bold = true }
+    disabled_text = { color = "#525252" }

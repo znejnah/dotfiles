@@ -1,0 +1,120 @@
+# ==============================================================================
+# MINIMALIST — STARSHIP PROMPT (LEFT-ALIGNED & RESIZE-SAFE)
+# ==============================================================================
+
+add_newline = true
+palette = "minimalist"
+
+format = """\
+[╭╴](fg:border)\
+$username\
+$directory\
+$git_branch\
+$git_status\
+$python\
+$nodejs\
+$rust\
+$lua\
+$cmd_duration\
+$time
+[╰─](fg:border)$character\
+"""
+
+# ==============================================================================
+# PALETTE (Minimalist Neutral & Muted Semantics)
+# ==============================================================================
+[palettes.minimalist]
+bg       = "#121212"       # Base Background
+surface  = "#1F1F1F"       # Elevated Surface
+border   = "#525252"       # Subtle Structural Lines
+muted    = "#8E8E8E"       # Secondary Text / Runtimes / Clock
+text     = "#D4D4D4"       # Primary Text / Git Branch
+bright   = "#F5F5F5"       # Highlighted Text / Directory / Prompt
+sage     = "#88AB92"       # Staged / Success
+sand     = "#C7AB7A"       # Modified / Duration / Warning
+rose     = "#C97A7E"       # Errors / Deleted / Conflict
+slate    = "#879CB8"       # Untracked / Ahead / Info
+
+# ==============================================================================
+# USER (Shown only on SSH or root)
+# ==============================================================================
+[os]
+disabled = true
+
+[username]
+style_user = "fg:text bold"
+style_root = "fg:rose bold"
+format = "[$user]($style) [·](fg:border) "
+show_always = false
+
+# ==============================================================================
+# DIRECTORY
+# ==============================================================================
+[directory]
+style = "fg:bright bold"
+format = "[$path]($style)[$read_only](fg:rose) "
+truncation_length = 3
+truncate_to_repo = true
+truncation_symbol = "…/"
+read_only = " "
+
+# ==============================================================================
+# GIT STATUS (Icons Only)
+# ==============================================================================
+[git_branch]
+style = "fg:text"
+format = "[ $branch]($style) "
+
+[git_status]
+style = "fg:muted"
+format = '[\[](fg:border)[ $all_status$ahead_behind ]($style)[\]](fg:border) '
+modified   = "[ ](fg:sand)"
+staged     = "[ ](fg:sage)"
+untracked  = "[ ](fg:slate)"
+deleted    = "[ ](fg:rose)"
+renamed    = "[󰑕 ](fg:text)"
+stashed    = "[ ](fg:muted)"
+conflicted = "[ ](fg:rose bold)"
+ahead      = "[ ](fg:slate)"
+behind     = "[ ](fg:sand)"
+diverged   = "[ ](fg:rose)"
+
+# ==============================================================================
+# RUNTIMES (Muted Neutral)
+# ==============================================================================
+[python]
+style = "fg:muted"
+format = '[ ${pyenv_prefix}${version}]($style) '
+
+[nodejs]
+style = "fg:muted"
+format = "[ $version]($style) "
+
+[rust]
+style = "fg:muted"
+format = "[ $version]($style) "
+
+[lua]
+style = "fg:muted"
+format = "[ $version]($style) "
+
+# ==============================================================================
+# TELEMETRY & CLOCK (Inline on Top Line)
+# ==============================================================================
+[cmd_duration]
+style = "fg:sand"
+format = "[·](fg:border) [󰔛 $duration]($style) "
+min_time = 500
+
+[time]
+disabled = false
+time_format = "%H:%M"
+style = "fg:muted"
+format = "[·](fg:border) [ $time]($style)"
+
+# ==============================================================================
+# PROMPT CHARACTER
+# ==============================================================================
+[character]
+success_symbol = "[>_ ](fg:bright bold)"
+error_symbol = "[>_ ](fg:rose bold)"

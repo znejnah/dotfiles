@@ -1,0 +1,185 @@
+/* ==========================================================================
+   MINIMALIST — NEUTRAL ISLANDS HUD
+   ========================================================================== */
+
+* {
+  font-family: "JetBrainsMono Nerd Font", "JetBrains Mono", "Symbols Nerd Font Mono", monospace;
+  font-size: 13px;
+  font-weight: 600;
+  border: none;
+  border-radius: 0;
+  min-height: 0;
+}
+
+window#waybar {
+  background-color: transparent;
+  color: #e5e5e5;
+}
+
+/* Unified Minimalist Islands */
+#workspaces,
+#window,
+#custom-clock,
+#network,
+#bluetooth,
+#cpu,
+#temperature,
+#memory,
+#pulseaudio,
+#tray {
+  background-color: #121212;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  margin: 4px 4px 2px 4px;
+  padding: 2px 12px;
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+/* ==========================================================================
+   LEFT: WORKSPACES & ACTIVE WINDOW
+   ========================================================================== */
+#workspaces {
+  padding: 2px 6px;
+}
+
+#workspaces button {
+  color: #8e8e8e;
+  background-color: transparent;
+  padding: 0 7px;
+  margin: 1px;
+  border-radius: 5px;
+}
+
+#workspaces button.empty {
+  color: #454545;
+}
+
+#workspaces button:hover {
+  color: #e5e5e5;
+  background-color: #1f1f1f;
+}
+
+#workspaces button.active {
+  color: #f5f5f5;
+  background-color: #262626;
+}
+
+#workspaces button.urgent {
+  color: #121212;
+  background-color: #c97a7e;
+}
+
+#window {
+  color: #a3a3a3;
+  font-weight: normal;
+}
+
+#window.empty {
+  background-color: transparent;
+  border-color: transparent;
+  padding: 0;
+  margin: 0;
+}
+
+/* ==========================================================================
+   CENTER: SOLAR CYCLE CLOCK (Subtle Neutral Shift)
+   ========================================================================== */
+#custom-clock {
+  padding: 2px 15px;
+  color: #e5e5e5;
+}
+
+/* 06:00 - 10:59 : Dawn (Muted Teal) */
+#custom-clock.dawn {
+  border-color: rgba(127, 168, 173, 0.35);
+}
+
+/* 11:00 - 16:59 : Day (Muted Sand) */
+#custom-clock.day {
+  border-color: rgba(199, 171, 122, 0.35);
+}
+
+/* 17:00 - 20:59 : Sunset (Muted Rose) */
+#custom-clock.sunset {
+  border-color: rgba(201, 122, 126, 0.35);
+}
+
+/* 21:00 - 05:59 : Night (Muted Slate) */
+#custom-clock.night {
+  border-color: rgba(135, 156, 184, 0.35);
+}
+
+/* ==========================================================================
+   RIGHT: CLEAN TELEMETRY & SENSORS
+   ========================================================================== */
+#network,
+#bluetooth,
+#cpu,
+#temperature,
+#memory,
+#pulseaudio {
+  color: #d4d4d4;
+}
+
+#network.disabled,
+#bluetooth.off,
+#bluetooth.disabled,
+#pulseaudio.muted {
+  color: #525252;
+}
+
+/* Warning & Critical Alerts Only */
+#cpu.warning,
+#memory.warning {
+  color: #c7ab7a;
+  border-color: rgba(199, 171, 122, 0.45);
+}
+
+#cpu.critical,
+#memory.critical,
+#temperature.critical,
+#network.disconnected {
+  color: #c97a7e;
+  border-color: rgba(201, 122, 126, 0.55);
+  background-color: rgba(201, 122, 126, 0.12);
+}
+
+/* ==========================================================================
+   SYSTEM TRAY & TOOLTIPS
+   ========================================================================== */
+#tray {
+  padding: 0 10px;
+}
+
+#tray menu {
+  background-color: #171717;
+  border: 1px solid #262626;
+  border-radius: 8px;
+  padding: 6px;
+  color: #e5e5e5;
+}
+
+#tray menu menuitem {
+  padding: 6px 12px;
+  border-radius: 5px;
+  color: #d4d4d4;
+}
+
+#tray menu menuitem:hover {
+  background-color: #262626;
+  color: #f5f5f5;
+}
+
+tooltip {
+  background-color: #171717;
+  border: 1px solid #262626;
+  border-radius: 8px;
+}
+
+tooltip label {
+  color: #e5e5e5;
+  padding: 6px 10px;
+}

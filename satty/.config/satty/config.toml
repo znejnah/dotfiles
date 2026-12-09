@@ -1,0 +1,30 @@
+# ==============================================================================
+# MINIMALIST — SATTY SCREENSHOT ANNOTATION (MONOCHROME CARBON)
+# ==============================================================================
+
+[general]
+# Start Satty in fullscreen and copy to clipboard on save/Enter
+fullscreen = true
+early-exit = true
+initial-tool = "brush"
+copy-command = "wl-copy"
+annotation-size-factor = 1.5
+save-after-copy = false
+default-hide-toolbars = false
+primary-highlighter = "block"
+disable-notifications = false
+
+[font]
+family = "JetBrainsMono Nerd Font"
+style = "Bold"
+
+[color-palette]
+# Minimalist muted annotation swatches (aligned with Kitty palette)
+palette = [
+  "#c97a7e", # Muted Rose (emphasis / errors)
+  "#879cb8", # Muted Slate (pointers / info)
+  "#c7ab7a", # Muted Sand (highlights)
+  "#8fb399", # Muted Sage (validation)
+  "#e5e5e5", # Crisp Off-White (annotations on dark UI)
+  "#121212", # Carbon Black (annotations on light UI)
+]
