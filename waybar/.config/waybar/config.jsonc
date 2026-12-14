@@ -15,9 +15,9 @@
   "hyprland/workspaces": {
     "format": "{icon}",
     "format-icons": {
-      "active": "",
-      "default": "",
-      "empty": "·",
+      "active": "●",
+      "default": "○",
+      "empty": "•",
       "urgent": "!",
     },
     "persistent-workspaces": {
@@ -34,7 +34,8 @@
       "dev.zed.Zed:::(.*)": "  $1",
       "kitty:::(.*)": "  $1",
       "org.pwmt.zathura:::(.*)": "󰈦 $1",
-      "^(?!(firefox|dev\\.zed\\.Zed|kitty|org\\.pwmt\\.zathura))([^:]*):::(.*)": "󰣆 $2",
+      "[Ss]team:::(.*)": "  $1",
+      "^(?!(firefox|dev\\.zed\\.Zed|kitty|org\\.pwmt\\.zathura|[Ss]team))([^:]*):::(.*)": "󰣆 $2",
     },
     "separate-outputs": true,
   },
@@ -67,8 +68,8 @@
   "temperature": {
     "hwmon-path-abs": "/sys/devices/pci0000:00/0000:00:18.3/hwmon",
     "input-filename": "temp1_input",
-    "critical-threshold": 80,
-    "format": " {temperatureC}°C",
+    "critical-threshold": 90,
+    "format": "",
     "format-critical": "󰈸 {temperatureC}°C",
     "interval": 2,
     "tooltip": false,
