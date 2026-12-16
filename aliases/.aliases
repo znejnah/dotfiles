@@ -60,12 +60,61 @@ alias cc="cargo clean"                                     # Remove Rust build a
 alias rustclean="rm -rf ~/.cargo/registry ~/.cargo/git ~/.rustup/downloads" # Purge Cargo and Rustup caches
 
 # --- Kotlin / Spring ---
+alias gradlestop="([ -x ./gradlew ] && ./gradlew --stop; pkill -f 'GradleDaemon|KotlinCompileDaemon' 2>/dev/null); echo '󰓛 Gradle & Kotlin daemons stopped'" # Stop all running Gradle and Kotlin daemons
 alias gradleclean="rm -rf ~/.gradle/caches ~/.gradle/wrapper" # Purge Gradle caches and wrapper downloads
 
 # Generate a new Kotlin + Spring Boot project via start.spring.io (with interactive fzf picker)
 spring-init() {
-  local name="${1:?Usage: spring-init <project-name> [deps e.g. web,data-jpa,postgresql]}"
-  local deps="$2"
+  local name=""
+  local deps=""
+  local config_format="properties"
+  local group="com.example"
+  local boot_version=""
+
+  while [ "$#" -gt 0 ]; do
+    case "$1" in
+      --yaml)
+        config_format="yaml"
+        shift
+        ;;
+      --props)
+        config_format="properties"
+        shift
+        ;;
+      --boot)
+        boot_version="${2:?Missing value for --boot (e.g. --boot 3.5.0)}"
+        shift 2
+        ;;
+      --group)
+        group="${2:?Missing value for --group (e.g. --group com.myorg)}"
+        shift 2
+        ;;
+      -h|--help)
+        echo "Usage: spring-init <project-name> [deps] [--yaml|--props] [--boot <version>] [--group <groupId>]"
+        return 0
+        ;;
+      -*)
+        echo "󰅙 Unknown option: $1"
+        return 1
+        ;;
+      *)
+        if [ -z "$name" ]; then
+          name="$1"
+        elif [ -z "$deps" ]; then
+          deps="$1"
+        else
+          echo "󰅙 Unexpected argument: $1"
+          return 1
+        fi
+        shift
+        ;;
+    esac
+  done
+
+  if [ -z "$name" ]; then
+    echo "Usage: spring-init <project-name> [deps] [--yaml|--props] [--boot <version>] [--group <groupId>]"
+    return 1
+  fi
 
   if [ -z "$deps" ]; then
     deps=$(curl -sS https://start.spring.io/metadata/client \
@@ -104,15 +153,22 @@ spring-init() {
     fi
   fi
 
-  curl -sS https://start.spring.io/starter.tgz \
-    -d type=gradle-project-kotlin \
-    -d language=kotlin \
-    -d javaVersion=21 \
-    -d name="$name" \
-    -d artifactId="$name" \
-    -d baseDir="$name" \
-    -d dependencies="$deps" | tar -xzf - && \
-  echo " Spring Boot project '$name' created with [$deps]"
+  local -a curl_args=(
+    -sS "https://start.spring.io/starter.tgz"
+    -d "type=gradle-project-kotlin"
+    -d "language=kotlin"
+    -d "javaVersion=21"
+    -d "groupId=$group"
+    -d "name=$name"
+    -d "artifactId=$name"
+    -d "baseDir=$name"
+    -d "configurationFileFormat=$config_format"
+    -d "dependencies=$deps"
+  )
+  [ -n "$boot_version" ] && curl_args+=(-d "bootVersion=$boot_version")
+
+  curl "${curl_args[@]}" | tar -xzf - && \
+  echo " Spring Boot project '$name' created [$deps] (format: $config_format, group: $group${boot_version:+, boot: $boot_version})"
 }
 
 # Arch Linux specific alias for Zed
