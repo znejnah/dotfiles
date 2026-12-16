@@ -31,6 +31,7 @@ hyprpaper
 hyprpolkitagent
 imagemagick
 imv
+jdk21-openjdk
 jq
 kitty
 less

@@ -33,7 +33,10 @@ dev() {
   fi
 
   # 2. Detect framework and launch appropriate command
-  if [ -f "angular.json" ]; then
+  if [ -f "gradlew" ] && { [ -f "build.gradle.kts" ] || [ -f "build.gradle" ]; }; then
+    echo " Spring Boot (Gradle) project detected. Starting with ./gradlew bootRun..."
+    ./gradlew bootRun
+  elif [ -f "angular.json" ]; then
     echo " Angular project detected. Starting server with ${pkg_manager}..."
     $pkg_manager start
   elif [ -f "nest-cli.json" ]; then
@@ -55,6 +58,62 @@ alias pnpmclean="pnpm store prune"                         # Remove orphaned pac
 alias cr="cargo run"                                       # Compile and run current Rust project
 alias cc="cargo clean"                                     # Remove Rust build artifacts (target/)
 alias rustclean="rm -rf ~/.cargo/registry ~/.cargo/git ~/.rustup/downloads" # Purge Cargo and Rustup caches
+
+# --- Kotlin / Spring ---
+alias gradleclean="rm -rf ~/.gradle/caches ~/.gradle/wrapper" # Purge Gradle caches and wrapper downloads
+
+# Generate a new Kotlin + Spring Boot project via start.spring.io (with interactive fzf picker)
+spring-init() {
+  local name="${1:?Usage: spring-init <project-name> [deps e.g. web,data-jpa,postgresql]}"
+  local deps="$2"
+
+  if [ -z "$deps" ]; then
+    deps=$(curl -sS https://start.spring.io/metadata/client \
+      | jq -r '.dependencies.values[] as $cat | $cat.values[] | "\(.id)\t\(.name)\t\($cat.name)\t\((.description // "") | gsub("\n"; " "))"' \
+      | awk -F'\t' '{
+          count++
+          ids[count]   = $1
+          names[count] = $2
+          cats[count]  = $3
+          descs[count] = $4
+          if (length($1) > max_id) max_id = length($1)
+        }
+        END {
+          w = max_id + 3
+          for (i = 1; i <= count; i++) {
+            # Field 1: raw ID | Field 2: aligned ID + [Category] | Field 3: Name + escaped \n + Description
+            printf "%s\t\033[1;38;2;245;245;245m%-*s\033[0m\033[38;2;142;142;142m[%s]\033[0m\t\033[1;38;2;245;245;245m%s\033[0m\\n\033[38;2;180;180;180m%s\033[0m\n", ids[i], w, ids[i], cats[i], names[i], descs[i]
+          }
+        }' \
+      | fzf -m --ansi \
+            --delimiter=$'\t' \
+            --with-nth=2 \
+            --height 65% \
+            --layout=reverse \
+            --border=rounded \
+            --prompt=" Spring deps (Tab: select, Enter: confirm) ❯ " \
+            --pointer="▶" \
+            --preview='printf "%b\n" {3}' \
+            --preview-window="down:3:wrap:border-top" \
+      | cut -f1 \
+      | paste -sd, -)
+
+    if [ -z "$deps" ]; then
+      echo "󰅙 Cancelled (no dependencies selected)."
+      return 1
+    fi
+  fi
+
+  curl -sS https://start.spring.io/starter.tgz \
+    -d type=gradle-project-kotlin \
+    -d language=kotlin \
+    -d javaVersion=21 \
+    -d name="$name" \
+    -d artifactId="$name" \
+    -d baseDir="$name" \
+    -d dependencies="$deps" | tar -xzf - && \
+  echo " Spring Boot project '$name' created with [$deps]"
+}
 
 # Arch Linux specific alias for Zed
 if command -v zeditor >/dev/null 2>&1; then

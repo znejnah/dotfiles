@@ -1,0 +1,27 @@
+[
+  {
+    "label": "Spring: bootRun",
+    "command": "./gradlew",
+    "args": ["bootRun"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "allow_concurrent_runs": false,
+    "reveal": "always",
+  },
+  {
+    "label": "Gradle: test",
+    "command": "./gradlew",
+    "args": ["test"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "reveal": "always",
+  },
+  {
+    "label": "Gradle: clean build",
+    "command": "./gradlew",
+    "args": ["clean", "build"],
+    "cwd": "$ZED_WORKTREE_ROOT",
+    "use_new_terminal": false,
+    "reveal": "always",
+  },
+]
